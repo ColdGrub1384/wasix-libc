@@ -5,13 +5,11 @@
 extern "C" {
 #endif
 
-#ifdef __cplusplus
-extern thread_local int errno;
-#else
-extern _Thread_local int errno;
+#ifdef __GNUC__
+__attribute__((const))
 #endif
-
-#define errno errno
+int *__errno_location(void);
+#define errno (*__errno_location())
 
 #ifdef __cplusplus
 }
