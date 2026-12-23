@@ -87,9 +87,9 @@ compiler_rt() {
         -DCMAKE_SYSTEM_VERSION=1 \
         -DCMAKE_SYSTEM_PROCESSOR=wasm32 \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-        -DCMAKE_C_FLAGS="$PREFIX_MAP_FLAGS" \
-        -DCMAKE_CXX_FLAGS="$PREFIX_MAP_FLAGS" \
-        -DCMAKE_ASM_FLAGS="$PREFIX_MAP_FLAGS" \
+        -DCMAKE_C_FLAGS="$PREFIX_MAP_FLAGS -fvisibility=default" \
+        -DCMAKE_CXX_FLAGS="$PREFIX_MAP_FLAGS -fvisibility=default" \
+        -DCMAKE_ASM_FLAGS="$PREFIX_MAP_FLAGS -fvisibility=default" \
         -DCMAKE_C_COMPILER_WORKS=ON \
         -DCMAKE_CXX_COMPILER_WORKS=ON \
         -DCMAKE_C_LINKER_DEPFILE_SUPPORTED=OFF \
@@ -200,9 +200,9 @@ libcxx() {
     cmake \
         -DCMAKE_POSITION_INDEPENDENT_CODE="$PIC" \
         -DCMAKE_TOOLCHAIN_FILE="$CMAKE_TOOLCHAIN" \
-        -DCMAKE_C_FLAGS="$PREFIX_MAP_FLAGS" \
-        -DCMAKE_CXX_FLAGS="$PREFIX_MAP_FLAGS" \
-        -DCMAKE_ASM_FLAGS="$PREFIX_MAP_FLAGS" \
+        -DCMAKE_C_FLAGS="$PREFIX_MAP_FLAGS -fvisibility=default" \
+        -DCMAKE_CXX_FLAGS="$PREFIX_MAP_FLAGS -fvisibility=default" \
+        -DCMAKE_ASM_FLAGS="$PREFIX_MAP_FLAGS -fvisibility=default" \
         -DCMAKE_SYSROOT="$REPO_ROOT"/$libcxx_build_sysroot \
         -DCMAKE_INSTALL_PREFIX="$REPO_ROOT"/$libcxx_output \
         -DLIBCXX_ENABLE_THREADS:BOOL=ON \
